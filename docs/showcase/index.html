@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>粒子圣诞树 DIY · 展示册</title>
+  <style>
+    :root {
+      --bg: #070b10;
+      --card: #121821;
+      --text: #e8eef6;
+      --muted: #9aa8b8;
+      --accent: #d4a017;
+      --line: #243041;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", "PingFang SC", "Noto Sans SC", sans-serif;
+      background: radial-gradient(circle at 50% 0%, #152033 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    header, main, footer { max-width: 1100px; margin: 0 auto; padding: 24px 20px; }
+    header h1 { margin: 0 0 8px; font-weight: 700; letter-spacing: 0.02em; }
+    header p { margin: 0; color: var(--muted); }
+    .cta {
+      display: inline-flex; gap: 12px; flex-wrap: wrap; margin-top: 18px;
+    }
+    .cta a {
+      appearance: none; text-decoration: none; color: #111;
+      background: linear-gradient(180deg, #f0d078, var(--accent));
+      padding: 10px 16px; border-radius: 999px; font-weight: 600;
+    }
+    .cta a.secondary {
+      background: transparent; color: var(--text);
+      border: 1px solid var(--line);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-top: 28px;
+    }
+    figure {
+      margin: 0; background: var(--card); border: 1px solid var(--line);
+      border-radius: 16px; overflow: hidden;
+    }
+    figure img { display: block; width: 100%; height: auto; background: #000; }
+    figcaption { padding: 12px 14px; color: var(--muted); font-size: 14px; }
+    section { margin-top: 36px; }
+    section h2 { margin: 0 0 10px; font-size: 20px; }
+    ul { color: var(--muted); }
+    footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); margin-top: 40px; }
+    code { background: #0c121a; padding: 1px 6px; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🎄 粒子圣诞树 DIY</h1>
+    <p>Three.js + MediaPipe · 可组合树型 / 场景背景 / 音乐 · 手势爱心、星星、雪花</p>
+    <div class="cta">
+      <a href="../../demo/">打开在线演示</a>
+      <a class="secondary" href="../comparison.md">开源对照笔记</a>
+      <a class="secondary" href="../../README.md">中文 README</a>
+    </div>
+  </header>
+  <main>
+    <section>
+      <h2>画面预览</h2>
+      <div class="grid">
+        <figure>
+          <img src="../images/shot-classic.png" alt="经典树型" loading="lazy" />
+          <figcaption>经典树型 · 合拢态</figcaption>
+        </figure>
+        <figure>
+          <img src="../images/shot-diy.png" alt="DIY 面板" loading="lazy" />
+          <figcaption>DIY 面板：树型 / 配色 / 装饰</figcaption>
+        </figure>
+        <figure>
+          <img src="../images/shot-shape-HEART.png" alt="爱心造型" loading="lazy" />
+          <figcaption>✌ 粒子爱心</figcaption>
+        </figure>
+        <figure>
+          <img src="../images/shot-shape-STAR.png" alt="星星造型" loading="lazy" />
+          <figcaption>☝ 粒子五角星</figcaption>
+        </figure>
+        <figure>
+          <img src="../images/shot-shape-SNOW.png" alt="雪花造型" loading="lazy" />
+          <figcaption>👍 粒子雪花</figcaption>
+        </figure>
+        <figure>
+          <img src="../images/music-picker.png" alt="音乐选择" loading="lazy" />
+          <figcaption>5 首可选圣诞旋律</figcaption>
+        </figure>
+        <figure>
+          <img src="../images/contact-bg-app.png" alt="背景对照" loading="lazy" />
+          <figcaption>纯色渐变 + Muse 场景背景对照</figcaption>
+        </figure>
+        <figure>
+          <img src="../images/contact-shapes.png" alt="造型合集" loading="lazy" />
+          <figcaption>造型合集</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section>
+      <h2>怎么玩</h2>
+      <ul>
+        <li>允许摄像头后：✊ 合拢 · 🖐 散开 · 👌 放大照片 · ✌ 爱心 · ☝ 星星 · 👍 雪花</li>
+        <li>点右下角 DIY：切换树型、配色、装饰、背景与音乐；也可上传自己的音乐</li>
+        <li>Windows / macOS 一键包见 Release；本机也可用 <code>python3 -m http.server</code> 打开 <code>demo/</code></li>
+      </ul>
+    </section>
+  </main>
+  <footer>
+    <p>原作：国内某厂 AI 产品经理 × Gemini 3 · 本仓库 Apache-2.0 二次创作 · 展示页适合作为 GitHub Pages 入口。</p>
+  </footer>
+</body>
+</html>
