@@ -53,6 +53,16 @@
     ul { color: var(--muted); }
     footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); margin-top: 40px; }
     code { background: #0c121a; padding: 1px 6px; border-radius: 6px; }
+    .cta a.heart {
+      background: linear-gradient(180deg, #ffb3d9, #ff4fa3); color: #2a0618;
+    }
+    .heart-section {
+      padding: 20px; border-radius: 20px;
+      border: 1px solid rgba(255,140,200,.28);
+      background: radial-gradient(ellipse at 50% 0%, rgba(120,24,72,.35), rgba(18,10,20,.2));
+    }
+    .heart-section p { color: var(--muted); margin: 0 0 6px; }
+    .heart-section .cta a { font-size: 15px; }
   </style>
 </head>
 <body>
@@ -61,6 +71,7 @@
     <p>Three.js + MediaPipe · 可组合树型 / 场景背景 / 音乐 · 手势爱心、星星、雪花</p>
     <div class="cta">
       <a href="../../demo/">打开在线演示</a>
+      <a class="heart" href="../../heart/">💗 粉色 3D 爱心</a>
       <a class="secondary" href="../comparison.md">开源对照笔记</a>
       <a class="secondary" href="../../README.md">中文 README</a>
     </div>
@@ -103,6 +114,39 @@
         </figure>
       </div>
     </section>
+    <section class="heart-section" id="pink-heart">
+      <h2>💗 粉色 3D 爱心 · 独立主题</h2>
+      <p>与圣诞树并列的独立主题，不是圣诞树变形。默认正面朝向，正视是完整心形；鼠标拖动旋转，滑杆或手势控制聚散，4 套粉色配色。</p>
+      <div class="cta">
+        <a class="heart" href="../../heart/">打开粉色 3D 爱心</a>
+      </div>
+      <div class="grid">
+        <figure>
+          <a href="../../heart/"><img src="../images/heart-front-default-spin-off.png" alt="粉色 3D 爱心 · 正视" loading="lazy" /></a>
+          <figcaption>正视 · 默认（樱粉，不自转）</figcaption>
+        </figure>
+        <figure>
+          <img src="../images/heart-front-rose.png" alt="粉色 3D 爱心 · 玫瑰红" loading="lazy" />
+          <figcaption>正视 · 玫瑰红</figcaption>
+        </figure>
+        <figure>
+          <img src="../images/heart-front-magenta.png" alt="粉色 3D 爱心 · 品红霓虹" loading="lazy" />
+          <figcaption>正视 · 品红霓虹</figcaption>
+        </figure>
+        <figure>
+          <img src="../images/heart-front-pearl.png" alt="粉色 3D 爱心 · 珍珠粉" loading="lazy" />
+          <figcaption>正视 · 珍珠粉</figcaption>
+        </figure>
+        <figure>
+          <img src="../images/heart-3q-sakura-yaw32.png" alt="粉色 3D 爱心 · 斜视" loading="lazy" />
+          <figcaption>斜视约 32° · 仍是心形</figcaption>
+        </figure>
+        <figure>
+          <img src="../images/heart-3q-sakura-yaw-32.png" alt="粉色 3D 爱心 · 另一侧斜视" loading="lazy" />
+          <figcaption>另一侧斜视约 32°</figcaption>
+        </figure>
+      </div>
+    </section>
     <section>
       <h2>怎么玩</h2>
       <ul>
@@ -113,7 +157,7 @@
     </section>
   </main>
   <footer>
-    <p>原作：国内某厂 AI 产品经理 × Gemini 3 · 本仓库 Apache-2.0 二次创作 · 展示页适合作为 GitHub Pages 入口。</p>
+    <p>Apache License 2.0 · 粉色 3D 爱心主题：MIT</p>
   </footer>
 </body>
 </html>
