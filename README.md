@@ -1,22 +1,23 @@
 # 粒子圣诞树 DIY
 
-基于手势控制的 3D 粒子圣诞树，在原作之上增加了 **DIY 组合**（树型 / 配色 / 装饰 / 场景背景 / 音乐）、手势粒子造型（爱心 / 星星 / 雪花 / 文字），并提供 Windows / macOS 一键启动包与 GitHub Pages 展示页。
+基于手势控制的 3D 粒子圣诞树，增加了 **DIY 组合**（树型 / 配色 / 装饰 / 场景背景 / 音乐）、手势粒子造型（爱心 / 星星 / 雪花 / 文字），并提供 Windows / macOS 一键启动包与 GitHub Pages 展示页。
 
-> **谱系与致谢**  
-> 核心创意与初版代码由 **国内某厂 AI 产品经理** 使用 **Gemini 3** 生成（见原作说明）。本仓库在 **Apache License 2.0** 下做二次创作与工程化封装，**请在转载、二创与演示中注明原作者**。  
-> 原作 README 摘要已收录于 `docs/upstream-credit.md`。
+另有独立主题 **粉色 3D 爱心**（`heart/`），与圣诞树并列，见下文「粉色 3D 爱心主题」。
 
 ## 在线演示
 
 - 演示页：发布到 GitHub Pages 后访问仓库 Pages 地址（本地亦可打开 `demo/index.html` 所在静态服务）
 - 展示册：[`docs/showcase/index.html`](docs/showcase/index.html)
+- 粉色 3D 爱心（独立主题）：[`heart/index.html`](heart/index.html)
 
 本地快速预览：
 
 ```bash
-cd demo
+# 在仓库根目录启动，展示册、圣诞树演示和粉色爱心都能访问
 python3 -m http.server 48732 --bind 127.0.0.1
-# 浏览器打开 http://127.0.0.1:48732/
+# 展示册：     http://127.0.0.1:48732/docs/showcase/
+# 圣诞树演示： http://127.0.0.1:48732/demo/
+# 粉色 3D 爱心：http://127.0.0.1:48732/heart/
 ```
 
 ## 功能一览
@@ -30,6 +31,19 @@ python3 -m http.server 48732 --bind 127.0.0.1
 | 场景背景 | 5 种可区分的纯色渐变 + 6 张 Muse 生成的节日场景图（本地 `demo/backgrounds/`） |
 | 背景音乐 | DIY 内可选 5 首公版合成圣诞旋律，也可上传自己的音乐 |
 | 导出 | 「导出 Base64 版」可把照片与场景背景内嵌进单文件 HTML；`music.js` 首次加载后会内联全部曲目 |
+
+## 粉色 3D 爱心主题（独立）
+
+![粉色 3D 爱心 · 正视](docs/images/heart-front-default-spin-off.png)
+
+粉色 3D 爱心是与圣诞树**并列的独立主题**，不会把圣诞树变成爱心：
+
+- 页面：[`heart/index.html`](heart/index.html)（Three.js 粒子，樱粉 / 玫瑰红 / 品红霓虹 / 珍珠粉 4 套配色）
+- 默认正面朝向、不自转，正视是完整心形；打开「自转」后只做左右轻摆
+- 鼠标拖动旋转；「聚散」滑杆或可选摄像头手势（握拳聚合 / 张开散开）；无摄像头时照常显示
+- 带心跳动画，粒子密度可调
+- 依赖仓库内 `demo/vendor/` 的本地 Three.js / MediaPipe，不依赖外部 CDN
+- 本主题代码以 MIT 许可发布（`heart/LICENSE`）
 
 ## 手势速查
 
@@ -80,6 +94,7 @@ python3 -m http.server 48732 --bind 127.0.0.1
 particle-christmas-tree-diy/
 ├── LICENSE                 # Apache-2.0
 ├── README.md
+├── heart/                  # 粉色 3D 爱心独立主题（MIT）
 ├── demo/                   # 可直接静态托管的完整演示
 │   ├── index.html
 │   ├── music.js            # 内嵌 5 首曲目
@@ -89,14 +104,12 @@ particle-christmas-tree-diy/
 └── docs/
     ├── showcase/           # GitHub Pages 展示册
     ├── images/
-    ├── comparison.md
-    ├── upstream-credit.md
-    └── tweet-draft-zh.txt  # 推文草稿（默认不发送）
+    └── comparison.md
 ```
 
 ## 许可
 
-Apache License 2.0。使用、修改与再分发请保留许可证与原作者致谢。
+Apache License 2.0（见 `LICENSE`）。`heart/` 下的粉色 3D 爱心主题以 MIT 许可发布（见 `heart/LICENSE`）。
 
 ## 声明
 
