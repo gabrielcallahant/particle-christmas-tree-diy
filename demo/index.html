@@ -3781,12 +3781,10 @@
                 '<button class="btn" id="diy-shot">保存截图 PNG</button><button class="btn" id="diy-reset">恢复默认</button></div>' +
                 '<input type="file" id="diy-import-file" accept="application/json,.json" style="display:none">' +
                 '<input type="file" id="diy-music-file" accept="audio/*" style="display:none">' +
-                '<p style="opacity:.55;font-size:11px;margin-top:18px;line-height:1.6">原作：基于手势控制的 3D 粒子圣诞树，由国内某厂 AI 产品经理使用 Gemini 3 生成。本版本在原作基础上增加多种树形、DIY 与手势变形。Apache-2.0。</p>' +
+                '<p style="margin-top:18px;font-size:12px"><a href="../heart/" id="diy-heart-link" style="color:#ff9ad5;text-decoration:none">💗 粉色 3D 爱心（独立主题）→</a> · <a href="../docs/showcase/" style="color:#e5be67;text-decoration:none">展示册</a></p>' +
                 '</aside>');
             document.body.appendChild(panel);
 
-            const credit = diyEl('<div id="credit-line">原作：手势控制 3D 粒子圣诞树 · 国内某厂 AI 产品经理 · Gemini 3 ｜ DIY 增强版</div>');
-            document.body.appendChild(credit);
 
             // shape buttons in the main dock legend area
             const chrome = document.getElementById('controls-chrome');
