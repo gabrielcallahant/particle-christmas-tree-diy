@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>粉色 3D 爱心 · Pink Heart Theme</title>
+  <style>
+    :root {
+      --pink: #ff6bb5;
+      --rose: #ff8ec8;
+      --deep: #1a0614;
+      --panel: rgba(42, 12, 32, 0.72);
+      --text: #ffe6f3;
+      --muted: #f0b4d4;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; height: 100%; overflow: hidden;
+      background: radial-gradient(ellipse at 50% 30%, #3a1028 0%, #1a0614 55%, #09040a 100%);
+      color: var(--text);
+      font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    #canvas-wrap { position: fixed; inset: 0; }
+    canvas { display: block; width: 100%; height: 100%; }
+    .hud {
+      position: fixed; top: 18px; left: 18px; z-index: 10;
+      width: min(320px, calc(100vw - 36px));
+      padding: 16px 16px 14px;
+      border-radius: 18px;
+      background: var(--panel);
+      border: 1px solid rgba(255, 140, 200, 0.28);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 12px 40px rgba(0,0,0,.35);
+    }
+    .hud h1 {
+      margin: 0 0 4px; font-size: 18px; letter-spacing: .04em;
+      background: linear-gradient(90deg, #ffd0e8, #ff6bb5, #ff9ad5);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .hud p { margin: 0 0 12px; font-size: 12px; color: var(--muted); line-height: 1.45; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+    button, .chip {
+      appearance: none; border: 1px solid rgba(255,140,200,.35);
+      background: rgba(255,107,181,.12); color: var(--text);
+      border-radius: 999px; padding: 7px 12px; font-size: 12px; cursor: pointer;
+    }
+    button.active, .chip.active {
+      background: linear-gradient(135deg, #ff6bb5, #ff3d9a);
+      border-color: transparent; color: #fff;
+      box-shadow: 0 0 18px rgba(255,107,181,.45);
+    }
+    button:hover { filter: brightness(1.08); }
+    .hud p.nav { margin: -6px 0 12px; }
+    .hud p.nav a { color: #ffd0e8; text-decoration: none; border-bottom: 1px dotted rgba(255,208,232,.5); }
+    label.slider {
+      display: block; font-size: 11px; color: var(--muted); margin: 8px 0 4px;
+    }
+    input[type=range] { width: 100%; accent-color: #ff6bb5; }
+    .status {
+      margin-top: 10px; font-size: 11px; color: #f7c3dd;
+      min-height: 1.2em;
+    }
+    .badge {
+      position: fixed; right: 16px; bottom: 14px; z-index: 10;
+      font-size: 11px; color: rgba(255,214,235,.75);
+      background: rgba(20,6,14,.45); padding: 6px 10px; border-radius: 999px;
+      border: 1px solid rgba(255,140,200,.18);
+    }
+    video#cam {
+      position: fixed; right: 16px; top: 16px; z-index: 9;
+      width: 160px; height: 120px; object-fit: cover;
+      border-radius: 12px; border: 1px solid rgba(255,140,200,.35);
+      transform: scaleX(-1); background: #000; display: none;
+    }
+    @media (max-width: 640px) {
+      .hud { top: auto; bottom: 14px; left: 12px; right: 12px; width: auto; }
+      video#cam { width: 112px; height: 84px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="canvas-wrap"></div>
+  <video id="cam" playsinline muted></video>
+  <aside class="hud">
+    <h1>粉色 3D 爱心</h1>
+    <p>独立主题 · 不是圣诞树变形。拖动旋转，滑杆或手势控制聚散。</p>
+    <p class="nav"><a href="../docs/showcase/">← 返回展示册</a> · <a href="../demo/">🎄 粒子圣诞树 DIY</a></p>
+    <div class="row">
+      <button type="button" id="btn-pulse" class="active">心跳</button>
+      <button type="button" id="btn-spin">自转（左右轻摆）</button>
+      <button type="button" id="btn-cam">开启手势</button>
+    </div>
+    <div class="row">
+      <button type="button" data-palette="sakura" class="chip active">樱粉</button>
+      <button type="button" data-palette="rose" class="chip">玫瑰红</button>
+      <button type="button" data-palette="magenta" class="chip">品红霓虹</button>
+      <button type="button" data-palette="pearl" class="chip">珍珠粉</button>
+    </div>
+    <label class="slider" for="gather">聚散（握拳聚合 / 张开散开 · 无摄像头时用滑杆）</label>
+    <input id="gather" type="range" min="0" max="100" value="100" />
+    <label class="slider" for="density">粒子密度</label>
+    <input id="density" type="range" min="2000" max="12000" step="500" value="7000" />
+    <div class="status" id="status">就绪 · 鼠标拖动旋转爱心</div>
+  </aside>
+  <div class="badge">Pink Heart Theme · 独立于圣诞树</div>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "../demo/vendor/three/build/three.module.js",
+      "three/addons/": "../demo/vendor/three/examples/jsm/"
+    }
+  }
+  </script>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
